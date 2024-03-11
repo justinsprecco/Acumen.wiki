@@ -4,7 +4,7 @@ Welcome to the API documentation for our project. Here you will find detailed in
 
 ## Base URL
 
-All API requests should be made to the base URL: `https://localhost:8000/api`
+All API requests should be made to the base URL: `https://localhost:3000/api`
 
 ## Endpoints
 
