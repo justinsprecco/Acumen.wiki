@@ -6,7 +6,7 @@ Welcome to the API documentation for our project. Here you will find detailed in
 
 All API requests should be made to the base URL: `https://localhost:3000/api`
 
-## Endpoints
+## Auth Endpoints
 
 ### Register User
 
@@ -91,6 +91,8 @@ Login User to the user management system.
 }
 ```
 
+## Project Endpoints
+
 ### Add Project
 
 Add a new project.
@@ -117,8 +119,8 @@ Add a new project.
     "success": true,
     "data": {
         "project": {
-            "name": "Another Project",
-            "description": "This is another new project",
+            "name": "Example Project",
+            "description": "Example Project Description",
             "tasks": [],
             "_id": "65f497db055927a0ddc9da4e",
             "creationDate": "2024-03-15T18:47:55.030Z",
@@ -139,9 +141,9 @@ Add a new project.
 }
 ```
 
-### Get all projects
+### Get All Projects
 
-Gets all projects.
+Get all projects.
 
 #### HTTP Request
 
@@ -149,7 +151,7 @@ Gets all projects.
 
 #### Success Response
 
-- **Code**: 201 Created
+- **Code**: 200 OK
 - **Content**:
 ```json
 {
@@ -192,19 +194,19 @@ Gets all projects.
 }
 ```
 
-### Get project by ID
+### Get Project By Id
 
-Gets a project with the given id.
+Get a project by its id.
 
 #### HTTP Request
 
-`GET /project`
+`GET /project/:id`
 
 #### URL Parameters
 
 - `id` (string): Required. ID of the project.
 
-Example request URL: `/api/stream/65f32ad2e19567a422d6f135`
+Example request URL: `/api/project/65f32ad2e19567a422d6f135`
 
 #### Success Response
 
@@ -241,9 +243,63 @@ Example request URL: `/api/stream/65f32ad2e19567a422d6f135`
 }
 ```
 
-### Delete Project
+### Get Project Tasks By Id
 
-Deletes a project with the given id.
+Get all tasks for project.
+
+#### HTTP Request
+`GET /:id/tasks
+
+#### URL Parameters
+
+- `id` (string): Required. ID of the project.
+
+Example request URL: `/api/project/65f32ad2e19567a422d6f135/tasks`
+
+#### Success Response
+
+- **Code**: 200 OK
+- **Content**:
+```json
+{
+    "success": true,
+    "data": {
+        "tasks": [
+            {
+                "_id": "65f49f4ad2707177c98cc8d2",
+                "name": "New task",
+                "description": "This is a new task for this project",
+                "project": "65f497db055927a0ddc9da4e",
+                "creationDate": "2024-03-15T19:19:38.519Z",
+                "__v": 0
+            },
+            {
+                "_id": "65f4a1c2bce60824a1d2ea23",
+                "name": "Newest task",
+                "description": "This is a new task for this project",
+                "project": "65f497db055927a0ddc9da4e",
+                "creationDate": "2024-03-15T19:30:10.028Z",
+                "__v": 0
+            }
+        ]
+    }
+}
+```
+
+#### Error Response
+
+- **Code**: 500 Internal Server Error
+- **Content**:
+```json
+{
+    "success": false,
+    "error": "Error: Message"
+}
+```
+
+### Delete Project By Id
+
+Delete a project by its id.
 
 #### HTTP Request
 
@@ -253,7 +309,7 @@ Deletes a project with the given id.
 
 - `id` (string): Required. ID of the project.
 
-Example request URL: `/api/stream/65f32ad2e19567a422d6f135`
+Example request URL: `/api/project/65f32ad2e19567a422d6f135`
 
 #### Success Response
 
@@ -274,6 +330,199 @@ Example request URL: `/api/stream/65f32ad2e19567a422d6f135`
             ],
             "creationDate": "2024-03-14T16:50:26.217Z",
             "__v": 3
+        }
+    }
+}
+```
+
+#### Error Response
+
+- **Code**: 500 Internal Server Error
+- **Content**:
+```json
+{
+    "success": false,
+    "error": "Error: Message"
+}
+```
+
+### Create Task
+
+Create a task for project.
+
+#### HTTP Request
+
+`POST /task`
+
+#### Request Body
+
+```json
+{
+    "projectId": "65f497db055927a0ddc9da4e",
+    "name": "Test task",
+    "description": "This is a new test task for this project"
+}
+```
+
+#### Success Response
+
+- **Code**: 201 Created
+- **Content**:
+```json
+{
+    "success": true,
+    "data": {
+        "task": {
+            "name": "Test task",
+            "description": "This is a new test task for this project",
+            "project": "65f497db055927a0ddc9da4e",
+            "_id": "65f75e56fbcc3312c38b1926",
+            "creationDate": "2024-03-17T21:19:18.358Z",
+            "__v": 0
+        }
+    }
+}
+```
+
+#### Error Response
+
+- **Code**: 500 Internal Server Error
+- **Content**:
+```json
+{
+    "success": false,
+    "error": "Error: Message"
+}
+```
+
+### Get Task By Id
+
+Get a task by its id.
+
+#### HTTP Request
+
+`GET /task/:id`
+
+#### URL Parameters
+
+- `id` (string): Required. ID of the task.
+
+Example request URL: `/api/task/65f49dd53565222a2a991304`
+
+#### Success Response
+
+- **Code**: 200 OK
+- **Content**:
+```json
+{
+    "success": true,
+    "data": {
+        "task": {
+            "_id": "65f49dd53565222a2a991304",
+            "name": "Updated Task",
+            "description": "This is a new task for this project",
+            "project": "65f497db055927a0ddc9da4e",
+            "creationDate": "2024-03-15T19:13:25.777Z",
+            "__v": 0
+        }
+    }
+}
+```
+
+#### Error Response
+
+- **Code**: 500 Internal Server Error
+- **Content**:
+```json
+{
+    "success": false,
+    "error": "Error: Message"
+}
+```
+
+### Update Task By Id
+
+Update a task by its id.
+
+#### HTTP Request
+
+`PATCH /task/:id`
+
+#### URL Parameters
+
+- `id` (string): Required. ID of the task.
+
+Example request URL: `/api/task/65f49dd53565222a2a991304`
+
+#### Request Body
+
+```json
+{
+    "name": "Updated Task",
+    "description": "New Description"
+}
+```
+
+#### Success Response
+
+- **Code**: 200 OK
+- **Content**:
+```json
+{
+    "success": true,
+    "data": {
+        "task": {
+            "_id": "65f49dd53565222a2a991304",
+            "name": "Updated Task",
+            "description": "New Description",
+            "project": "65f497db055927a0ddc9da4e",
+            "creationDate": "2024-03-15T19:13:25.777Z",
+            "__v": 0
+        }
+    }
+}
+```
+
+#### Error Response
+
+- **Code**: 500 Internal Server Error
+- **Content**:
+```json
+{
+    "success": false,
+    "error": "Error: Message"
+}
+```
+
+### Delete Task By Id
+
+Delete a task by its id.
+
+#### HTTP Request
+
+`DEL /task/:id`
+
+#### URL Parameters
+
+- `id` (string): Required. ID of the task.
+
+Example request URL: `/api/task/65f49dd53565222a2a991304`
+
+#### Success Response
+
+- **Code**: 200 OK
+- **Content**:
+```json
+{
+    "success": true,
+    "data": {
+        "task": {
+            "_id": "65f49dd53565222a2a991304",
+            "name": "Updated Task",
+            "description": "New Description",
+            "project": "65f497db055927a0ddc9da4e",
+            "creationDate": "2024-03-15T19:13:25.777Z",
+            "__v": 0
         }
     }
 }
