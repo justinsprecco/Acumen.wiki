@@ -297,6 +297,60 @@ Example request URL: `/api/project/65f32ad2e19567a422d6f135/tasks`
 }
 ```
 
+### Update Project By Id
+
+Update a project by its id.
+
+#### HTTP Request
+
+`PATCH /project/:id`
+
+#### URL Parameters
+
+- `id` (string): Required. ID of the task.
+
+Example request URL: `/api/task/65f76503451b5788a9f422e9`
+
+#### Request Body
+
+```json
+{
+    "name": "Updated Project Name",
+    "description": "Updated Description"
+}
+```
+
+#### Success Response
+
+- **Code**: 200 OK
+- **Content**:
+```json
+{
+    "success": true,
+    "data": {
+        "project": {
+            "_id": "65f76503451b5788a9f422e9",
+            "name": "Updated Project Name",
+            "description": "Updated Description",
+            "tasks": [],
+            "creationDate": "2024-03-17T21:47:47.056Z",
+            "__v": 0
+        }
+    }
+}
+```
+
+#### Error Response
+
+- **Code**: 500 Internal Server Error
+- **Content**:
+```json
+{
+    "success": false,
+    "error": "Error: Message"
+}
+```
+
 ### Delete Project By Id
 
 Delete a project by its id.
@@ -345,6 +399,7 @@ Example request URL: `/api/project/65f32ad2e19567a422d6f135`
     "error": "Error: Message"
 }
 ```
+## Task Endpoints
 
 ### Create Task
 
