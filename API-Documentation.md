@@ -32,10 +32,7 @@ Registers a user in the user management system.
 - **Content**:
 ```json
 {
-    "success": true,
-    "data": {
-        "userId": 1
-    }
+    "userId": 1
 }
 ```
 
@@ -45,7 +42,6 @@ Registers a user in the user management system.
 - **Content**:
 ```json
 {
-    "success": false,
     "error": "Error: Message"
 }
 ```
@@ -73,10 +69,7 @@ Login User to the user management system.
 - **Content**:
 ```json
 {
-    "success": true,
-    "data": {
-        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9"
-    }
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9"
 }
 ```
 
@@ -86,7 +79,6 @@ Login User to the user management system.
 - **Content**:
 ```json
 {
-    "success": false,
     "error": "Error: Message"
 }
 ```
@@ -116,16 +108,13 @@ Add a new project.
 - **Content**:
 ```json
 {
-    "success": true,
-    "data": {
-        "project": {
-            "name": "Example Project",
-            "description": "Example Project Description",
-            "tasks": [],
-            "_id": "65f497db055927a0ddc9da4e",
-            "creationDate": "2024-03-15T18:47:55.030Z",
-            "__v": 0
-        }
+    "project": {
+        "name": "Example Project",
+        "description": "Example Project Description",
+        "tasks": [],
+        "_id": "65f497db055927a0ddc9da4e",
+        "creationDate": "2024-03-15T18:47:55.030Z",
+        "__v": 0
     }
 }
 ```
@@ -136,7 +125,6 @@ Add a new project.
 - **Content**:
 ```json
 {
-    "success": false,
     "error": "Error: Message"
 }
 ```
@@ -155,31 +143,28 @@ Get all projects.
 - **Content**:
 ```json
 {
-    "success": true,
-    "data": {
-        "projects": [
-            {
-                "_id": "65f32ad2e19567a422d6f135",
-                "name": "First Project",
-                "description": "This is my first project",
-                "tasks": [
-                    "65f32d290ba9a66c4befc0bc",
-                    "65f32d50b80e8c1d17d2c70d",
-                    "65f47aed0cb9af622aef389d"
-                ],
-                "creationDate": "2024-03-14T16:50:26.217Z",
-                "__v": 3
-            },
-            {
-                "_id": "65f497db055927a0ddc9da4e",
-                "name": "Another Project",
-                "description": "This is another new project",
-                "tasks": [],
-                "creationDate": "2024-03-15T18:47:55.030Z",
-                "__v": 0
-            }
-        ]
-    }
+    "projects": [
+        {
+            "_id": "65f32ad2e19567a422d6f135",
+            "name": "First Project",
+            "description": "This is my first project",
+            "tasks": [
+                "65f32d290ba9a66c4befc0bc",
+                "65f32d50b80e8c1d17d2c70d",
+                "65f47aed0cb9af622aef389d"
+            ],
+            "creationDate": "2024-03-14T16:50:26.217Z",
+            "__v": 3
+        },
+        {
+            "_id": "65f497db055927a0ddc9da4e",
+            "name": "Another Project",
+            "description": "This is another new project",
+            "tasks": [],
+            "creationDate": "2024-03-15T18:47:55.030Z",
+            "__v": 0
+        }
+    ]
 }
 ```
 
@@ -189,7 +174,6 @@ Get all projects.
 - **Content**:
 ```json
 {
-    "success": false,
     "error": "Error: Message"
 }
 ```
@@ -214,20 +198,19 @@ Example request URL: `/api/project/65f32ad2e19567a422d6f135`
 - **Content**:
 ```json
 {
-    "success": true,
-    "data": {
-        "project": {
-            "_id": "65f32ad2e19567a422d6f135",
-            "name": "First Project",
-            "description": "This is my first project",
-            "tasks": [
-                "65f32d290ba9a66c4befc0bc",
-                "65f32d50b80e8c1d17d2c70d",
-                "65f47aed0cb9af622aef389d"
-            ],
-            "creationDate": "2024-03-14T16:50:26.217Z",
-            "__v": 3
-        }
+
+
+    "project": {
+        "_id": "65f32ad2e19567a422d6f135",
+        "name": "First Project",
+        "description": "This is my first project",
+        "tasks": [
+            "65f32d290ba9a66c4befc0bc",
+            "65f32d50b80e8c1d17d2c70d",
+            "65f47aed0cb9af622aef389d"
+        ],
+        "creationDate": "2024-03-14T16:50:26.217Z",
+        "__v": 3
     }
 }
 ```
@@ -238,7 +221,6 @@ Example request URL: `/api/project/65f32ad2e19567a422d6f135`
 - **Content**:
 ```json
 {
-    "success": false,
     "error": "Error: Message"
 }
 ```
@@ -326,16 +308,13 @@ Example request URL: `/api/task/65f76503451b5788a9f422e9`
 - **Content**:
 ```json
 {
-    "success": true,
-    "data": {
-        "project": {
-            "_id": "65f76503451b5788a9f422e9",
-            "name": "Updated Project Name",
-            "description": "Updated Description",
-            "tasks": [],
-            "creationDate": "2024-03-17T21:47:47.056Z",
-            "__v": 0
-        }
+    "project": {
+        "_id": "65f76503451b5788a9f422e9",
+        "name": "Updated Project Name",
+        "description": "Updated Description",
+        "tasks": [],
+        "creationDate": "2024-03-17T21:47:47.056Z",
+        "__v": 0
     }
 }
 ```
@@ -346,7 +325,6 @@ Example request URL: `/api/task/65f76503451b5788a9f422e9`
 - **Content**:
 ```json
 {
-    "success": false,
     "error": "Error: Message"
 }
 ```
@@ -371,20 +349,17 @@ Example request URL: `/api/project/65f32ad2e19567a422d6f135`
 - **Content**:
 ```json
 {
-    "success": true,
-    "data": {
-        "project": {
-            "_id": "65f32ad2e19567a422d6f135",
-            "name": "First Project",
-            "description": "This is my first project",
-            "tasks": [
-                "65f32d290ba9a66c4befc0bc",
-                "65f32d50b80e8c1d17d2c70d",
-                "65f47aed0cb9af622aef389d"
-            ],
-            "creationDate": "2024-03-14T16:50:26.217Z",
-            "__v": 3
-        }
+    "project": {
+        "_id": "65f32ad2e19567a422d6f135",
+        "name": "First Project",
+        "description": "This is my first project",
+        "tasks": [
+            "65f32d290ba9a66c4befc0bc",
+            "65f32d50b80e8c1d17d2c70d",
+            "65f47aed0cb9af622aef389d"
+        ],
+        "creationDate": "2024-03-14T16:50:26.217Z",
+        "__v": 3
     }
 }
 ```
@@ -395,7 +370,6 @@ Example request URL: `/api/project/65f32ad2e19567a422d6f135`
 - **Content**:
 ```json
 {
-    "success": false,
     "error": "Error: Message"
 }
 ```
@@ -425,16 +399,13 @@ Create a task for project.
 - **Content**:
 ```json
 {
-    "success": true,
-    "data": {
-        "task": {
-            "name": "Test task",
-            "description": "This is a new test task for this project",
-            "project": "65f497db055927a0ddc9da4e",
-            "_id": "65f75e56fbcc3312c38b1926",
-            "creationDate": "2024-03-17T21:19:18.358Z",
-            "__v": 0
-        }
+    "task": {
+        "name": "Test task",
+        "description": "This is a new test task for this project",
+        "project": "65f497db055927a0ddc9da4e",
+        "_id": "65f75e56fbcc3312c38b1926",
+        "creationDate": "2024-03-17T21:19:18.358Z",
+        "__v": 0
     }
 }
 ```
@@ -445,7 +416,6 @@ Create a task for project.
 - **Content**:
 ```json
 {
-    "success": false,
     "error": "Error: Message"
 }
 ```
@@ -470,16 +440,13 @@ Example request URL: `/api/task/65f49dd53565222a2a991304`
 - **Content**:
 ```json
 {
-    "success": true,
-    "data": {
-        "task": {
-            "_id": "65f49dd53565222a2a991304",
-            "name": "Updated Task",
-            "description": "This is a new task for this project",
-            "project": "65f497db055927a0ddc9da4e",
-            "creationDate": "2024-03-15T19:13:25.777Z",
-            "__v": 0
-        }
+    "task": {
+        "_id": "65f49dd53565222a2a991304",
+        "name": "Updated Task",
+        "description": "This is a new task for this project",
+        "project": "65f497db055927a0ddc9da4e",
+        "creationDate": "2024-03-15T19:13:25.777Z",
+        "__v": 0
     }
 }
 ```
@@ -490,7 +457,6 @@ Example request URL: `/api/task/65f49dd53565222a2a991304`
 - **Content**:
 ```json
 {
-    "success": false,
     "error": "Error: Message"
 }
 ```
@@ -524,16 +490,13 @@ Example request URL: `/api/task/65f49dd53565222a2a991304`
 - **Content**:
 ```json
 {
-    "success": true,
-    "data": {
-        "task": {
-            "_id": "65f49dd53565222a2a991304",
-            "name": "Updated Task",
-            "description": "New Description",
-            "project": "65f497db055927a0ddc9da4e",
-            "creationDate": "2024-03-15T19:13:25.777Z",
-            "__v": 0
-        }
+    "task": {
+        "_id": "65f49dd53565222a2a991304",
+        "name": "Updated Task",
+        "description": "New Description",
+        "project": "65f497db055927a0ddc9da4e",
+        "creationDate": "2024-03-15T19:13:25.777Z",
+        "__v": 0
     }
 }
 ```
@@ -544,7 +507,6 @@ Example request URL: `/api/task/65f49dd53565222a2a991304`
 - **Content**:
 ```json
 {
-    "success": false,
     "error": "Error: Message"
 }
 ```
@@ -569,16 +531,14 @@ Example request URL: `/api/task/65f49dd53565222a2a991304`
 - **Content**:
 ```json
 {
-    "success": true,
-    "data": {
-        "task": {
-            "_id": "65f49dd53565222a2a991304",
-            "name": "Updated Task",
-            "description": "New Description",
-            "project": "65f497db055927a0ddc9da4e",
-            "creationDate": "2024-03-15T19:13:25.777Z",
-            "__v": 0
-        }
+
+    "task": {
+        "_id": "65f49dd53565222a2a991304",
+        "name": "Updated Task",
+        "description": "New Description",
+        "project": "65f497db055927a0ddc9da4e",
+        "creationDate": "2024-03-15T19:13:25.777Z",
+        "__v": 0
     }
 }
 ```
@@ -589,7 +549,6 @@ Example request URL: `/api/task/65f49dd53565222a2a991304`
 - **Content**:
 ```json
 {
-    "success": false,
     "error": "Error: Message"
 }
 ```
